@@ -1,0 +1,54 @@
+Create a high-fidelity desktop-first web application UI for “HearthLedger”, a personal finance management dashboard. Use the supplied reference image as the visual source of truth. The product should feel calm, trustworthy, precise, and premium—not flashy.
+
+VISUAL DIRECTION
+- Minimalist corporate finance dashboard with a warm editorial feel.
+- Main canvas: warm off-white #F7F4EF; cards: #FCFAF7.
+- Sidebar: deep forest green #29372C; active item: muted gold #B99458.
+- Primary text: charcoal #292923; secondary text: warm gray #89867F; dividers: #E7E2DA.
+- Use a restrained serif for page titles and large financial figures, paired with a clean sans-serif for labels, navigation, and tables.
+- Thin borders, subtle shadows, medium rounded corners (8–12px), compact outline icons, generous but disciplined spacing.
+- Avoid gradients, glassmorphism, neon colors, oversized illustrations, and oversized CTA buttons.
+
+APP SHELL
+- Desktop layout with a fixed vertical dark-green sidebar around 220–250px wide and a flexible main content area.
+- Sidebar brand lockup: simple outline house icon, “HearthLedger”, small subtitle “FINANCIAL COMMAND CENTER”.
+- Navigation items with small outline icons: Dashboard, Accounts, Bills, Income, Spending, Budget, Paydays, Funds, Documents, Notes. Keep Settings and Help at the bottom. Highlight the selected navigation item with a muted-gold rounded rectangle.
+- On smaller screens, collapse the sidebar into a compact top navigation or drawer while preserving content hierarchy.
+
+SCREEN 1 — OVERVIEW
+- Header: serif title “Overview”; compact “This Month” dropdown aligned right.
+- Four equal summary cards:
+  1. NET WORTH — $28,395.86 — “assets - debt”
+  2. CASH FLOW — $2,099.89 — “income - expenses”
+  3. AMOUNT LEFT TO SPEND — $1,387.42 — “total available”
+  4. DEBT PAYOFF PROGRESS — 24% — “$3,912 of $16,400”
+- Next row, two columns:
+  - “SEE WHERE YOUR MONEY GOES”: donut chart, center label “$4,050” / “Total Spent”; legend: Housing 48% $1,944; Food 18% $729; Transport 12% $486; Utilities 9% $365; Other 13% $526.
+  - “CASH FLOW OVERVIEW”: grouped vertical bar chart for JAN–JUN, dark green Income bars and muted-gold Expenses bars, y-axis labels $0, $2K, $4K, $6K.
+- Bottom row, three columns:
+  - “UPCOMING BILLS”: Rent / Mortgage — Jul 15 — $2,668.23; Car Payment — Jul 16 — $302.00; Internet — Jul 17 — $116.20; Insurance — Jul 20 — $302.00. Outline button “View Calendar”.
+  - “SINKING FUNDS”: Vacation $2,250 / $4,000; Car Maintenance $420 / $1,200; Emergency Fund $1,150 / $10,000. Each with thin progress bar. Outline button “View All Funds”.
+  - “GOAL PROGRESS”: Retirement $12,038 of $25,000 — 48%; New Home $8,000 of $30,000 — 27%. Each with thin progress bar. Outline button “View All Goals”.
+
+SCREEN 2 — DASHBOARD
+- Same brand system and navigation.
+- Header title “Dashboard” and a right-aligned search field with placeholder “Search bills, transactions, documents, notes...”.
+- Four compact summary cards:
+  1. SAFE TO SPEND — $1,387.42 — “total available”
+  2. TOP PRIORITY — Rent / Mortgage — “$2,668.23 due in 6 days”
+  3. CASH FLOW (THIS MONTH) — $2,099.89 — “income - expenses”
+  4. NET WORTH — $28,395.86 — “assets - debt”
+- Main middle row:
+  - “SAFE TO SPEND” card with Income (left to budget) $2,865.75; Budgeted Expenses - $1,478.33; Bills (upcoming) - $0.00; Savings Goals - $0.00; divider; Total Safe to Spend $1,387.42; footer “$46.25 per day”.
+  - “BUDGET OVERVIEW” card with $1,121.65 “left to assign”, a gold progress bar and “91% assigned”; Planned $11,088.43; Spent $5,504.11; Remaining $5,584.32.
+- Bottom row:
+  - “UPCOMING BILLS”: Rent / Mortgage Jul 20 $2,668.23; Internet Jul 21 $116.20; Car payment Jul 25 $1,102.00; Insurance Jul 26 $302.00; link “View all bills”.
+  - “RECENT TRANSACTIONS”: Costco Jul 15 Groceries $223.48; DoorDash Jul 15 Dining $21.33; Amazon Jul 15 Shopping $42.23; Kroger Fuel Jul 14 Gas $32.77; link “View all spending”.
+
+LAYOUT AND QUALITY
+- Match the reference’s dense but readable dashboard rhythm. Align card edges and use consistent gutters.
+- Keep numbers tabular and right-aligned in lists. Use uppercase small section labels with modest letter spacing.
+- Charts must be legible and restrained; no decorative chart clutter.
+- Use real text labels exactly as supplied. Do not invent additional metrics, balances, categories, or transactions.
+- Deliver both screens as cohesive pages in one application, with a clear way to navigate between Overview and Dashboard.
+- Include responsive behavior, accessible contrast, visible hover/focus states, and semantic controls.
