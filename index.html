@@ -70,8 +70,8 @@
         <button class="nav-item active" data-screen="dashboard">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Dashboard
         </button>
-        <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 5V3m10 2V3"/></svg>Accounts</button>
-        <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Bills</button>
+        <button class="nav-item" data-screen="accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 5V3m10 2V3"/></svg>Akun</button>
+        <button class="nav-item" data-screen="bills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Tagihan</button>
         <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5m0 14h16M8 15l4-4 3 2 5-7"/></svg>Income</button>
         <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Spending</button>
         <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v15H4zM8 3v4m8-4v4M7 11h10M7 15h6"/></svg>Budget</button>
@@ -242,27 +242,67 @@
           </article>
         </div>
       </section>
-      <footer class="mt-6 border-t border-line pt-3 text-[9px] text-muted">HearthLedger · Sample dashboard data</footer>
+      <section id="accounts" class="screen"></section>
+      <section id="bills" class="screen"></section>
+      <section id="income" class="screen"></section>
+      <section id="spending" class="screen"></section>
+      <section id="budget" class="screen"></section>
+      <section id="paydays" class="screen"></section>
+      <section id="funds" class="screen"></section>
+      <section id="documents" class="screen"></section>
+      <section id="notes" class="screen"></section>
+      <section id="settings" class="screen"></section>
+      <section id="help" class="screen"></section>
+      <footer class="mt-6 border-t border-line pt-3 text-[9px] text-muted">HearthLedger · Data contoh tersimpan lokal di browser</footer>
     </main>
   </div>
 
   <script>
-    const screenSections = [...document.querySelectorAll(".screen")];
+    const storeKey = "hearthledger-id";
+    const state = JSON.parse(localStorage.getItem(storeKey) || "null") || {
+      transactions: [{name:"Belanja bulanan", category:"Makanan", amount:450000, date:"15 Jul"}],
+      bills: [{name:"Sewa / KPR", due:"20 Jul", amount:26682300}],
+      accounts: [{name:"Rekening utama", type:"Bank", balance:283958600}],
+      income: [{name:"Gaji bulanan", date:"1 Jul", amount:50000000}],
+      budgets: [{name:"Makanan", limit:3000000, spent:729000}],
+      funds: [{name:"Dana darurat", saved:1150000, target:10000000}],
+      spending: [{name:"Belanja bulanan", category:"Makanan", amount:450000, date:"15 Jul"}],
+      notes: []
+    };
+    const save = () => localStorage.setItem(storeKey, JSON.stringify(state));
+    const rupiah = n => new Intl.NumberFormat("id-ID", {style:"currency", currency:"IDR", maximumFractionDigits:0}).format(n);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));
+    const screenByLabel = {Overview:"overview", Dashboard:"dashboard", Accounts:"accounts", Bills:"bills", Income:"income", Spending:"spending", Budget:"budget", Paydays:"paydays", Funds:"funds", Documents:"documents", Notes:"notes", Settings:"settings", Help:"help"};
+    document.querySelectorAll(".nav-item").forEach(btn => { const label = btn.textContent.trim(); if (screenByLabel[label]) btn.dataset.screen = screenByLabel[label]; });
+    const screens = [...document.querySelectorAll(".screen")];
     const navButtons = [...document.querySelectorAll("[data-screen]")];
-
-    function showScreen(name) {
-      screenSections.forEach(section => section.classList.toggle("active", section.id === name));
-      navButtons.forEach(button => {
-        const selected = button.dataset.screen === name;
-        if (button.classList.contains("nav-item")) button.classList.toggle("active", selected);
-        else button.classList.toggle("bg-gold", selected);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    const config = {
+      accounts:{title:"Akun", key:"accounts", fields:["name","type","balance"], heads:["Nama akun","Jenis","Saldo"]},
+      bills:{title:"Tagihan", key:"bills", fields:["name","due","amount"], heads:["Tagihan","Jatuh tempo","Jumlah"]},
+      income:{title:"Pemasukan", key:"income", fields:["name","date","amount"], heads:["Sumber","Tanggal","Jumlah"]},
+      spending:{title:"Pengeluaran", key:"spending", fields:["name","category","amount","date"], heads:["Merchant","Kategori","Jumlah","Tanggal"]},
+      budget:{title:"Anggaran", key:"budgets", fields:["name","limit","spent"], heads:["Kategori","Batas","Terpakai"]},
+      funds:{title:"Dana", key:"funds", fields:["name","saved","target"], heads:["Dana","Tersimpan","Target"]},
+      paydays:{title:"Hari Gajian", key:"paydays", fields:["name","date","amount"], heads:["Sumber","Jadwal","Jumlah"]},
+      documents:{title:"Dokumen", key:"documents", fields:["name","date","category"], heads:["Dokumen","Tanggal","Jenis"]},
+      notes:{title:"Catatan", key:"notes", fields:["name","date"], heads:["Catatan","Tanggal"]}
+    };
+    function renderPage(id) {
+      const c=config[id], list=state[c.key];
+      document.getElementById(id).innerHTML = `<header class="mb-5 flex items-center justify-between"><h1 class="serif text-[27px]">${c.title}</h1><button class="outline-btn" data-add="${id}">+ Tambah</button></header><article class="card p-4"><div class="table-row grid-cols-${c.fields.length === 4 ? '[minmax(0,1fr)_100px_100px_80px]' : '[minmax(0,1fr)_120px_120px]'} font-semibold text-muted">${c.heads.map(h=>`<span>${h}</span>`).join("")}</div>${list.length ? list.map((row,i)=>`<div class="table-row grid-cols-${c.fields.length === 4 ? '[minmax(0,1fr)_100px_100px_80px]' : '[minmax(0,1fr)_120px_120px]'}">${c.fields.map(f=>`<span class="${["amount","balance","limit","spent","saved","target"].includes(f)?'tabular':''}">${["amount","balance","limit","spent","saved","target"].includes(f)?rupiah(row[f]):esc(row[f]||"—")}</span>`).join("")}<button class="text-muted text-right" data-delete="${id}" data-index="${i}" aria-label="Hapus">×</button></div>`).join("") : `<p class="py-5 text-[11px] text-muted">Belum ada data.</p>`}</article>`;
     }
-
-    navButtons.forEach(button => {
-      button.addEventListener("click", () => showScreen(button.dataset.screen));
+    function showScreen(name) {
+      if(config[name]) renderPage(name);
+      screens.forEach(s => s.classList.toggle("active", s.id===name));
+      navButtons.forEach(b => { const selected=b.dataset.screen===name; if(b.classList.contains("nav-item")) b.classList.toggle("active",selected); else b.classList.toggle("bg-gold",selected); });
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    document.addEventListener("click", e => {
+      const del=e.target.closest("[data-delete]"); if(del){ state[config[del.dataset.delete].key].splice(+del.dataset.index,1); save(); renderPage(del.dataset.delete); return; }
+      const add=e.target.closest("[data-add]"); if(add){ const c=config[add.dataset.add], values={}; c.fields.forEach(f=>{ let v=prompt(`${f}:`); if(v!==null) values[f]=["amount","balance","limit","spent","saved","target"].includes(f)?Number(v.replace(/[^0-9]/g,"")):v; }); if(Object.values(values).some(v=>v!==""&&v!==undefined)){ state[c.key].push(values); save(); renderPage(add.dataset.add); } }
     });
+    navButtons.forEach(b => b.addEventListener("click", () => showScreen(b.dataset.screen)));
+    document.querySelectorAll("input").forEach(input => input.addEventListener("input", e => { const q=e.target.value.toLowerCase(); document.querySelectorAll(".table-row").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?"grid":"none"); }));
   </script>
 </body>
 </html>
